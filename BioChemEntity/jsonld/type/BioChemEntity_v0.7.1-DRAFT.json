@@ -1,0 +1,41 @@
+{
+  "@context": {
+    "schema": "http://schema.org/",
+    "typofix": "https://discovery.biothings.io/ns/typofix/"
+  },
+  "@graph": [
+    {
+      "@id": "typofix:BioChemEnity",
+      "@type": "rdfs:Class",
+      "rdfs:comment": "Fix for a typo reported in https://github.com/BioSchemas/specifications/issues/736",
+      "rdfs:label": "BioChemEnity",
+      "rdfs:subClassOf": {
+        "@id": "schema:BioChemEntity"
+      },
+      "$validation": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "bioChemInteraction": {
+            "description": "A BioChemEntity that is known to interact with this item."
+          }
+        },
+        "required": [],
+        "recommended": [],
+        "optional": []
+      },
+      "schemaVersion": [
+        "https://schema.org/docs/releases.html#v30.1"
+      ]
+    },
+    {
+      "@id": "typofix:bioChemInteraction",
+      "@type": "rdf:Property",
+      "rdfs:comment": "A BioChemEntity that is known to interact with this item.",
+      "rdfs:label": "bioChemInteraction",
+      "schema:domainIncludes": {
+        "@id": "typofix:BioChemEnity"
+      }
+    }
+  ]
+}
